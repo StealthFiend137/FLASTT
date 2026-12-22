@@ -1,0 +1,4 @@
+# Store every text file with LF line endings, in the repository and in the
+# working tree, whatever each machine's core.autocrlf setting says.
+# Git detects binary files itself and leaves them alone.
+* text=auto eol=lf

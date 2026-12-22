@@ -1,0 +1,3 @@
+# Claude Code settings for one person on one machine. The shared project
+# settings in .claude/settings.json are committed.
+.claude/settings.local.json
