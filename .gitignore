@@ -1,3 +1,10 @@
 # Claude Code settings for one person on one machine. The shared project
 # settings in .claude/settings.json are committed.
 .claude/settings.local.json
+
+# From the Pico extension's wizard.
+# CMake's output folder. Everything in it can be rebuilt.
+build
+# The "!" un-ignores: the extension's VS Code settings are committed, even
+# where a global ignore file hides .vscode folders.
+!.vscode/*
