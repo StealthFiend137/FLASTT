@@ -6,5 +6,6 @@
 # CMake's output folder. Everything in it can be rebuilt.
 build
 # The "!" un-ignores: the extension's VS Code settings are committed, even
-# where a global ignore file hides .vscode folders.
-!firmware/.vscode/*
+# where a global ignore file hides .vscode folders. It names the folder
+# itself, because git never looks inside an ignored folder.
+!.vscode
