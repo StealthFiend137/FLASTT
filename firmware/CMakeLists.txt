@@ -53,10 +53,5 @@ target_include_directories(flastt_firmware PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
 )
 
-# Add any user requested libraries
-target_link_libraries(flastt_firmware 
-        hardware_i2c
-        )
-
 pico_add_extra_outputs(flastt_firmware)
 
