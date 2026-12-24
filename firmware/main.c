@@ -1,31 +1,30 @@
+#include <stdint.h>
 #include <stdio.h>
 #include "pico/stdlib.h"
-#include "hardware/i2c.h"
 
-// I2C defines
-// This example will use I2C0 on GPIO8 (SDA) and GPIO9 (SCL) running at 400KHz.
-// Pins can be changed, see the GPIO function select table in the datasheet for information on GPIO assignments
-#define I2C_PORT i2c0
-#define I2C_SDA 8
-#define I2C_SCL 9
+#define LED_HALF_PERIOD_MS 500
 
-
-
-int main()
+int main(void)
 {
     stdio_init_all();
 
-    // I2C Initialisation. Using it at 400Khz.
-    i2c_init(I2C_PORT, 400*1000);
-    
-    gpio_set_function(I2C_SDA, GPIO_FUNC_I2C);
-    gpio_set_function(I2C_SCL, GPIO_FUNC_I2C);
-    gpio_pull_up(I2C_SDA);
-    gpio_pull_up(I2C_SCL);
-    // For more examples of I2C use see https://github.com/raspberrypi/pico-examples/tree/master/i2c
+    gpio_init(PICO_DEFAULT_LED_PIN);
+    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
+
+    // Expect this line on UART only. USB output is dropped until a terminal on
+    // the PC opens the port, and that cannot happen this soon after a reset.
+    printf("FLASTT firmware started\n");
+
+    uint32_t blink_count = 0;
 
     while (true) {
-        printf("Hello, world!\n");
-        sleep_ms(1000);
+        gpio_put(PICO_DEFAULT_LED_PIN, true);
+        sleep_ms(LED_HALF_PERIOD_MS);
+        gpio_put(PICO_DEFAULT_LED_PIN, false);
+        sleep_ms(LED_HALF_PERIOD_MS);
+
+        // Numbered, so that a terminal opened late shows how much it missed.
+        blink_count++;
+        printf("Blink %lu\n", (unsigned long)blink_count);
     }
 }
