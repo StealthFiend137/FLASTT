@@ -31,11 +31,26 @@ include(pico_sdk_import.cmake)
 project(flastt_firmware C CXX ASM)
 
 # Initialise the Raspberry Pi Pico SDK
+# SYSTEM marks its headers as third-party, so that GCC does not report warnings
+# in them. It is switched off again so that it does not apply to our own code.
+set_property(DIRECTORY PROPERTY SYSTEM ON)
 pico_sdk_init()
+set_property(DIRECTORY PROPERTY SYSTEM OFF)
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(flastt_firmware main.c )
+# Our own source files. Add new ones here.
+set(OWN_SOURCES
+        main.c
+)
+
+add_executable(flastt_firmware ${OWN_SOURCES})
+
+# Warnings are errors in our own code. They are set on our files, not on the
+# target, because the SDK's source files are compiled as part of the same target.
+set_source_files_properties(${OWN_SOURCES} PROPERTIES
+        COMPILE_OPTIONS "-Wall;-Wextra;-Wconversion;-Werror"
+)
 
 pico_set_program_name(flastt_firmware "flastt_firmware")
 pico_set_program_version(flastt_firmware "0.1")
